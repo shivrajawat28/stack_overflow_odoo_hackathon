@@ -150,6 +150,39 @@
                                 </list>
                             </field>
                         </page>
+                        <page string="Policy Acknowledgements" name="policy_acknowledgements">
+                            <field name="policy_acknowledgement_ids" readonly="1">
+                                <list>
+                                    <field name="state"/>
+                                    <field name="policy_id"/>
+                                    <field name="employee_id"/>
+                                    <field name="due_date"/>
+                                    <field name="acknowledged_at"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Audits" name="audits">
+                            <field name="audit_ids" readonly="1">
+                                <list>
+                                    <field name="state"/>
+                                    <field name="name"/>
+                                    <field name="audit_type"/>
+                                    <field name="audit_date"/>
+                                    <field name="score"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Compliance Issues" name="compliance_issues">
+                            <field name="compliance_issue_ids" readonly="1">
+                                <list>
+                                    <field name="state"/>
+                                    <field name="severity"/>
+                                    <field name="name"/>
+                                    <field name="due_date"/>
+                                    <field name="owner_user_id"/>
+                                </list>
+                            </field>
+                        </page>
                     </notebook>
                 </sheet>
                 <chatter/>

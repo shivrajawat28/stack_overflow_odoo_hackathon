@@ -27,6 +27,13 @@
         sequence="30"
         groups="ecosphere_ai.group_esg_employee,ecosphere_ai.group_esg_auditor,ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
 
+    <menuitem
+        id="menu_ecosphere_governance"
+        name="Governance"
+        parent="menu_ecosphere_root"
+        sequence="40"
+        groups="ecosphere_ai.group_esg_employee,ecosphere_ai.group_esg_auditor,ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+
     <record id="action_ecosphere_settings" model="ir.actions.act_window">
         <field name="name">EcoSphere AI Settings</field>
         <field name="res_model">res.config.settings</field>
