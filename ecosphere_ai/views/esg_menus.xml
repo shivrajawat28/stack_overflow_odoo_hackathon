@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="menu_ecosphere_root"
+        name="EcoSphere AI"
+        sequence="20"
+        groups="ecosphere_ai.group_esg_employee,ecosphere_ai.group_esg_auditor,ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+
+    <menuitem
+        id="menu_ecosphere_configuration"
+        name="Configuration"
+        parent="menu_ecosphere_root"
+        sequence="90"
+        groups="ecosphere_ai.group_esg_admin"/>
+
+    <menuitem
+        id="menu_ecosphere_environmental"
+        name="Environmental"
+        parent="menu_ecosphere_root"
+        sequence="20"
+        groups="ecosphere_ai.group_esg_employee,ecosphere_ai.group_esg_auditor,ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+
+    <record id="action_ecosphere_settings" model="ir.actions.act_window">
+        <field name="name">EcoSphere AI Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'ecosphere_ai'}</field>
+    </record>
+
+    <menuitem
+        id="menu_ecosphere_settings"
+        name="Settings"
+        parent="menu_ecosphere_configuration"
+        action="action_ecosphere_settings"
+        sequence="100"
+        groups="ecosphere_ai.group_esg_admin"/>
+</odoo>

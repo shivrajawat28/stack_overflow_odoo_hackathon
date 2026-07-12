@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_esg_department_profile_company" model="ir.rule">
+        <field name="name">ESG Department Profile: allowed companies</field>
+        <field name="model_id" ref="model_esg_department_profile"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_esg_department_profile_employee_scope" model="ir.rule">
+        <field name="name">ESG Department Profile: employee department scope</field>
+        <field name="model_id" ref="model_esg_department_profile"/>
+        <field name="domain_force">[('department_id', 'in', user.ecosphere_department_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_employee'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_esg_department_profile_manager_scope" model="ir.rule">
+        <field name="name">ESG Department Profile: manager department scope</field>
+        <field name="model_id" ref="model_esg_department_profile"/>
+        <field name="domain_force">['|', ('department_id', 'in', user.ecosphere_department_ids.ids), ('manager_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_esg_department_profile_auditor_read" model="ir.rule">
+        <field name="name">ESG Department Profile: auditor company read</field>
+        <field name="model_id" ref="model_esg_department_profile"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_auditor'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_esg_department_profile_admin_all" model="ir.rule">
+        <field name="name">ESG Department Profile: administrator full access</field>
+        <field name="model_id" ref="model_esg_department_profile"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_admin'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+
+    <record id="rule_esg_emission_factor_company" model="ir.rule">
+        <field name="name">ESG Emission Factor: company or global</field>
+        <field name="model_id" ref="model_esg_emission_factor"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_esg_carbon_transaction_employee_scope" model="ir.rule">
+        <field name="name">ESG Carbon Transaction: employee department scope</field>
+        <field name="model_id" ref="model_esg_carbon_transaction"/>
+        <field name="domain_force">[('department_profile_id.department_id', 'in', user.ecosphere_department_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_employee'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_esg_carbon_transaction_manager_scope" model="ir.rule">
+        <field name="name">ESG Carbon Transaction: manager department scope</field>
+        <field name="model_id" ref="model_esg_carbon_transaction"/>
+        <field name="domain_force">['|', ('department_profile_id.department_id', 'in', user.ecosphere_department_ids.ids), ('department_profile_id.manager_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_esg_carbon_transaction_auditor_read" model="ir.rule">
+        <field name="name">ESG Carbon Transaction: auditor company read</field>
+        <field name="model_id" ref="model_esg_carbon_transaction"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_auditor'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_esg_carbon_transaction_admin_all" model="ir.rule">
+        <field name="name">ESG Carbon Transaction: administrator full access</field>
+        <field name="model_id" ref="model_esg_carbon_transaction"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_admin'))]"/>
+    </record>
+
+    <record id="rule_esg_environment_goal_employee_scope" model="ir.rule">
+        <field name="name">ESG Environmental Goal: employee department scope</field>
+        <field name="model_id" ref="model_esg_environment_goal"/>
+        <field name="domain_force">[('department_profile_id.department_id', 'in', user.ecosphere_department_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_employee'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_esg_environment_goal_manager_scope" model="ir.rule">
+        <field name="name">ESG Environmental Goal: manager department scope</field>
+        <field name="model_id" ref="model_esg_environment_goal"/>
+        <field name="domain_force">['|', ('department_profile_id.department_id', 'in', user.ecosphere_department_ids.ids), ('department_profile_id.manager_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_esg_environment_goal_auditor_read" model="ir.rule">
+        <field name="name">ESG Environmental Goal: auditor company read</field>
+        <field name="model_id" ref="model_esg_environment_goal"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_auditor'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+
+    <record id="rule_esg_environment_goal_admin_all" model="ir.rule">
+        <field name="name">ESG Environmental Goal: administrator full access</field>
+        <field name="model_id" ref="model_esg_environment_goal"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_admin'))]"/>
+    </record>
+
+    <record id="rule_esg_department_carbon_summary_employee_scope" model="ir.rule">
+        <field name="name">ESG Department Carbon Summary: employee department scope</field>
+        <field name="model_id" ref="model_esg_department_carbon_summary"/>
+        <field name="domain_force">[('department_profile_id.department_id', 'in', user.ecosphere_department_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_employee'))]"/>
+    </record>
+
+    <record id="rule_esg_department_carbon_summary_auditor_read" model="ir.rule">
+        <field name="name">ESG Department Carbon Summary: auditor company read</field>
+        <field name="model_id" ref="model_esg_department_carbon_summary"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_auditor'))]"/>
+    </record>
+
+    <record id="rule_esg_department_carbon_summary_manager_scope" model="ir.rule">
+        <field name="name">ESG Department Carbon Summary: manager department scope</field>
+        <field name="model_id" ref="model_esg_department_carbon_summary"/>
+        <field name="domain_force">['|', ('department_profile_id.department_id', 'in', user.ecosphere_department_ids.ids), ('department_profile_id.manager_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_manager'))]"/>
+    </record>
+
+    <record id="rule_esg_department_carbon_summary_admin_all" model="ir.rule">
+        <field name="name">ESG Department Carbon Summary: administrator full access</field>
+        <field name="model_id" ref="model_esg_department_carbon_summary"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('ecosphere_ai.group_esg_admin'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_department_form_ecosphere_ai" model="ir.ui.view">
+        <field name="name">hr.department.form.ecosphere.ai</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.view_department_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="EcoSphere AI" groups="ecosphere_ai.group_esg_employee,ecosphere_ai.group_esg_auditor,ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin">
+                    <group>
+                        <field name="ecosphere_profile_count" readonly="1"/>
+                        <field name="ecosphere_overall_score" readonly="1"/>
+                        <field name="ecosphere_performance_band" readonly="1"/>
+                    </group>
+                    <group>
+                        <button name="action_open_ecosphere_profiles" type="object" string="Open ESG Profiles" class="btn-secondary"/>
+                        <button name="action_create_ecosphere_profile" type="object" string="Create ESG Profile" class="btn-primary" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

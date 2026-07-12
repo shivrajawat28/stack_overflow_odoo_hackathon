@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_esg_emission_factor_list" model="ir.ui.view">
+        <field name="name">esg.emission.factor.list</field>
+        <field name="model">esg.emission.factor</field>
+        <field name="arch" type="xml">
+            <list string="Emission Factors">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="scope"/>
+                <field name="factor_value"/>
+                <field name="unit"/>
+                <field name="valid_from"/>
+                <field name="valid_to"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_emission_factor_form" model="ir.ui.view">
+        <field name="name">esg.emission.factor.form</field>
+        <field name="model">esg.emission.factor</field>
+        <field name="arch" type="xml">
+            <form string="Emission Factor">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="code"/>
+                            <field name="category"/>
+                            <field name="scope"/>
+                            <field name="unit"/>
+                            <field name="factor_value"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="source"/>
+                            <field name="source_url"/>
+                            <field name="valid_from"/>
+                            <field name="valid_to"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <field name="notes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_esg_emission_factor_search" model="ir.ui.view">
+        <field name="name">esg.emission.factor.search</field>
+        <field name="model">esg.emission.factor</field>
+        <field name="arch" type="xml">
+            <search string="Emission Factors">
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_scope" string="Scope" context="{'group_by': 'scope'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_esg_emission_factor" model="ir.actions.act_window">
+        <field name="name">Emission Factors</field>
+        <field name="res_model">esg.emission.factor</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_esg_emission_factor_search"/>
+    </record>
+
+    <record id="view_esg_carbon_transaction_list" model="ir.ui.view">
+        <field name="name">esg.carbon.transaction.list</field>
+        <field name="model">esg.carbon.transaction</field>
+        <field name="arch" type="xml">
+            <list string="Carbon Transactions">
+                <field name="name"/>
+                <field name="state" widget="badge"/>
+                <field name="transaction_date"/>
+                <field name="department_profile_id"/>
+                <field name="activity_type"/>
+                <field name="scope"/>
+                <field name="quantity"/>
+                <field name="unit"/>
+                <field name="emissions_kgco2e" sum="Total kgCO2e"/>
+                <field name="responsible_user_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_carbon_transaction_form" model="ir.ui.view">
+        <field name="name">esg.carbon.transaction.form</field>
+        <field name="model">esg.carbon.transaction</field>
+        <field name="arch" type="xml">
+            <form string="Carbon Transaction">
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'"/>
+                    <button name="action_reset_to_draft" type="object" string="Reset to Draft" invisible="state == 'draft'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="department_profile_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="transaction_date"/>
+                            <field name="activity_type"/>
+                            <field name="responsible_user_id"/>
+                        </group>
+                        <group>
+                            <field name="emission_factor_id"/>
+                            <field name="scope" readonly="1"/>
+                            <field name="quantity"/>
+                            <field name="unit" readonly="1"/>
+                            <field name="emissions_kgco2e" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Evidence" name="evidence">
+                            <field name="evidence_attachment_ids" widget="many2many_binary"/>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_esg_carbon_transaction_search" model="ir.ui.view">
+        <field name="name">esg.carbon.transaction.search</field>
+        <field name="model">esg.carbon.transaction</field>
+        <field name="arch" type="xml">
+            <search string="Carbon Transactions">
+                <field name="name"/>
+                <field name="department_profile_id"/>
+                <field name="emission_factor_id"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="scope_1" string="Scope 1" domain="[('scope', '=', 'scope_1')]"/>
+                <filter name="scope_2" string="Scope 2" domain="[('scope', '=', 'scope_2')]"/>
+                <filter name="scope_3" string="Scope 3" domain="[('scope', '=', 'scope_3')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_profile_id'}"/>
+                    <filter name="group_scope" string="Scope" context="{'group_by': 'scope'}"/>
+                    <filter name="group_activity" string="Activity" context="{'group_by': 'activity_type'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'transaction_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_esg_carbon_transaction" model="ir.actions.act_window">
+        <field name="name">Carbon Transactions</field>
+        <field name="res_model">esg.carbon.transaction</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_esg_carbon_transaction_search"/>
+    </record>
+
+    <record id="view_esg_environment_goal_list" model="ir.ui.view">
+        <field name="name">esg.environment.goal.list</field>
+        <field name="model">esg.environment.goal</field>
+        <field name="arch" type="xml">
+            <list string="Environmental Goals">
+                <field name="state" widget="badge"/>
+                <field name="name"/>
+                <field name="department_profile_id"/>
+                <field name="goal_type"/>
+                <field name="baseline_value"/>
+                <field name="target_value"/>
+                <field name="current_value"/>
+                <field name="progress_percent" widget="progressbar"/>
+                <field name="date_end"/>
+                <field name="owner_user_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_environment_goal_form" model="ir.ui.view">
+        <field name="name">esg.environment.goal.form</field>
+        <field name="model">esg.environment.goal</field>
+        <field name="arch" type="xml">
+            <form string="Environmental Goal">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <button name="action_start" type="object" string="Start" invisible="state != 'approved'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <button name="action_mark_achieved" type="object" string="Mark Achieved" invisible="state == 'achieved'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,in_progress,achieved"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="department_profile_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="goal_type"/>
+                            <field name="owner_user_id"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="unit"/>
+                            <field name="progress_percent" readonly="1" widget="progressbar"/>
+                        </group>
+                    </group>
+                    <group string="Target">
+                        <field name="baseline_value"/>
+                        <field name="target_value"/>
+                        <field name="current_value"/>
+                    </group>
+                    <notebook>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_esg_environment_goal_search" model="ir.ui.view">
+        <field name="name">esg.environment.goal.search</field>
+        <field name="model">esg.environment.goal</field>
+        <field name="arch" type="xml">
+            <search string="Environmental Goals">
+                <field name="name"/>
+                <field name="department_profile_id"/>
+                <filter name="active_goals" string="Active Goals" domain="[('state', 'in', ['approved', 'in_progress'])]"/>
+                <filter name="achieved" string="Achieved" domain="[('state', '=', 'achieved')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_profile_id'}"/>
+                    <filter name="group_goal_type" string="Goal Type" context="{'group_by': 'goal_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_esg_environment_goal" model="ir.actions.act_window">
+        <field name="name">Environmental Goals</field>
+        <field name="res_model">esg.environment.goal</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_esg_environment_goal_search"/>
+    </record>
+
+    <record id="view_esg_department_carbon_summary_list" model="ir.ui.view">
+        <field name="name">esg.department.carbon.summary.list</field>
+        <field name="model">esg.department.carbon.summary</field>
+        <field name="arch" type="xml">
+            <list string="Department Carbon Summaries">
+                <field name="name"/>
+                <field name="department_profile_id"/>
+                <field name="period_start"/>
+                <field name="period_end"/>
+                <field name="scope_1_kgco2e" sum="Scope 1"/>
+                <field name="scope_2_kgco2e" sum="Scope 2"/>
+                <field name="scope_3_kgco2e" sum="Scope 3"/>
+                <field name="total_kgco2e" sum="Total"/>
+                <field name="transaction_count"/>
+                <field name="last_computed_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_department_carbon_summary_form" model="ir.ui.view">
+        <field name="name">esg.department.carbon.summary.form</field>
+        <field name="model">esg.department.carbon.summary</field>
+        <field name="arch" type="xml">
+            <form string="Department Carbon Summary">
+                <header>
+                    <button name="action_recompute" type="object" string="Recompute" class="btn-primary" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="department_profile_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="period_start"/>
+                            <field name="period_end"/>
+                        </group>
+                        <group>
+                            <field name="scope_1_kgco2e" readonly="1"/>
+                            <field name="scope_2_kgco2e" readonly="1"/>
+                            <field name="scope_3_kgco2e" readonly="1"/>
+                            <field name="total_kgco2e" readonly="1"/>
+                            <field name="transaction_count" readonly="1"/>
+                            <field name="last_computed_at" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_esg_department_carbon_summary" model="ir.actions.act_window">
+        <field name="name">Carbon Summaries</field>
+        <field name="res_model">esg.department.carbon.summary</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_esg_carbon_transactions" name="Carbon Transactions" parent="menu_ecosphere_environmental" action="action_esg_carbon_transaction" sequence="10"/>
+    <menuitem id="menu_esg_environment_goals" name="Environmental Goals" parent="menu_ecosphere_environmental" action="action_esg_environment_goal" sequence="20"/>
+    <menuitem id="menu_esg_carbon_summaries" name="Carbon Summaries" parent="menu_ecosphere_environmental" action="action_esg_department_carbon_summary" sequence="30"/>
+    <menuitem id="menu_esg_emission_factors" name="Emission Factors" parent="menu_ecosphere_environmental" action="action_esg_emission_factor" sequence="40" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+</odoo>

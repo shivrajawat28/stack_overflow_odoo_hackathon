@@ -1,0 +1,21 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_esg_department_profile_employee,esg.department.profile employee,model_esg_department_profile,ecosphere_ai.group_esg_employee,1,0,0,0
+access_esg_department_profile_auditor,esg.department.profile auditor,model_esg_department_profile,ecosphere_ai.group_esg_auditor,1,0,0,0
+access_esg_department_profile_manager,esg.department.profile manager,model_esg_department_profile,ecosphere_ai.group_esg_manager,1,1,1,0
+access_esg_department_profile_admin,esg.department.profile admin,model_esg_department_profile,ecosphere_ai.group_esg_admin,1,1,1,1
+access_esg_emission_factor_employee,esg.emission.factor employee,model_esg_emission_factor,ecosphere_ai.group_esg_employee,1,0,0,0
+access_esg_emission_factor_auditor,esg.emission.factor auditor,model_esg_emission_factor,ecosphere_ai.group_esg_auditor,1,0,0,0
+access_esg_emission_factor_manager,esg.emission.factor manager,model_esg_emission_factor,ecosphere_ai.group_esg_manager,1,1,1,0
+access_esg_emission_factor_admin,esg.emission.factor admin,model_esg_emission_factor,ecosphere_ai.group_esg_admin,1,1,1,1
+access_esg_carbon_transaction_employee,esg.carbon.transaction employee,model_esg_carbon_transaction,ecosphere_ai.group_esg_employee,1,1,1,0
+access_esg_carbon_transaction_auditor,esg.carbon.transaction auditor,model_esg_carbon_transaction,ecosphere_ai.group_esg_auditor,1,0,0,0
+access_esg_carbon_transaction_manager,esg.carbon.transaction manager,model_esg_carbon_transaction,ecosphere_ai.group_esg_manager,1,1,1,0
+access_esg_carbon_transaction_admin,esg.carbon.transaction admin,model_esg_carbon_transaction,ecosphere_ai.group_esg_admin,1,1,1,1
+access_esg_environment_goal_employee,esg.environment.goal employee,model_esg_environment_goal,ecosphere_ai.group_esg_employee,1,0,0,0
+access_esg_environment_goal_auditor,esg.environment.goal auditor,model_esg_environment_goal,ecosphere_ai.group_esg_auditor,1,0,0,0
+access_esg_environment_goal_manager,esg.environment.goal manager,model_esg_environment_goal,ecosphere_ai.group_esg_manager,1,1,1,0
+access_esg_environment_goal_admin,esg.environment.goal admin,model_esg_environment_goal,ecosphere_ai.group_esg_admin,1,1,1,1
+access_esg_department_carbon_summary_employee,esg.department.carbon.summary employee,model_esg_department_carbon_summary,ecosphere_ai.group_esg_employee,1,0,0,0
+access_esg_department_carbon_summary_auditor,esg.department.carbon.summary auditor,model_esg_department_carbon_summary,ecosphere_ai.group_esg_auditor,1,0,0,0
+access_esg_department_carbon_summary_manager,esg.department.carbon.summary manager,model_esg_department_carbon_summary,ecosphere_ai.group_esg_manager,1,1,1,0
+access_esg_department_carbon_summary_admin,esg.department.carbon.summary admin,model_esg_department_carbon_summary,ecosphere_ai.group_esg_admin,1,1,1,1

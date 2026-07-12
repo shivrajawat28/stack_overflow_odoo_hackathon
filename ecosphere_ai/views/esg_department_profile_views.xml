@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_esg_department_profile_tree" model="ir.ui.view">
+        <field name="name">esg.department.profile.list</field>
+        <field name="model">esg.department.profile</field>
+        <field name="arch" type="xml">
+            <list string="ESG Department Profiles">
+                <field name="sequence" widget="handle"/>
+                <field name="state" widget="badge"/>
+                <field name="department_id"/>
+                <field name="department_code"/>
+                <field name="manager_user_id"/>
+                <field name="owner_user_id"/>
+                <field name="environmental_score"/>
+                <field name="social_score"/>
+                <field name="governance_score"/>
+                <field name="overall_score"/>
+                <field name="target_score"/>
+                <field name="performance_band" widget="badge"/>
+                <field name="total_carbon_emissions"/>
+                <field name="open_compliance_issue_count"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_department_profile_form" model="ir.ui.view">
+        <field name="name">esg.department.profile.form</field>
+        <field name="model">esg.department.profile</field>
+        <field name="arch" type="xml">
+            <form string="ESG Department Profile">
+                <header>
+                    <button name="action_activate" type="object" string="Activate" class="btn-primary" invisible="state == 'active'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <button name="action_pause" type="object" string="Pause" invisible="state != 'active'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <button name="action_archive_profile" type="object" string="Archive" invisible="state == 'archived'" groups="ecosphere_ai.group_esg_admin"/>
+                    <button name="action_refresh_rollups" type="object" string="Refresh Rollups" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <button name="action_recompute_overall_score" type="object" string="Recompute Score" class="btn-primary" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,paused,archived"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_hr_department" type="object" class="oe_stat_button" icon="fa-sitemap">
+                            <field name="employee_count" widget="statinfo" string="Employees"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="department_id"/>
+                            <field name="department_code" readonly="1"/>
+                            <field name="manager_user_id"/>
+                            <field name="owner_user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Score Rollups">
+                            <field name="environmental_score"/>
+                            <field name="social_score"/>
+                            <field name="governance_score"/>
+                            <field name="overall_score" readonly="1"/>
+                            <field name="target_score"/>
+                            <field name="score_gap" readonly="1"/>
+                            <field name="performance_band" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Ownership" name="ownership">
+                            <group>
+                                <field name="responsible_user_ids" widget="many2many_tags"/>
+                                <field name="auditor_user_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                        <page string="Operational Rollups" name="rollups">
+                            <group>
+                                <group string="Environmental">
+                                    <field name="total_carbon_emissions"/>
+                                    <field name="carbon_emission_unit"/>
+                                    <field name="active_environmental_goal_count"/>
+                                </group>
+                                <group string="Social &amp; Governance">
+                                    <field name="csr_activity_count"/>
+                                    <field name="training_completion_rate"/>
+                                    <field name="open_compliance_issue_count"/>
+                                    <field name="last_rollup_at" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Department-specific ESG notes, assumptions, or operating context."/>
+                        </page>
+                        <page string="Carbon Transactions" name="carbon_transactions">
+                            <field name="carbon_transaction_ids" readonly="1">
+                                <list>
+                                    <field name="transaction_date"/>
+                                    <field name="state"/>
+                                    <field name="activity_type"/>
+                                    <field name="scope"/>
+                                    <field name="quantity"/>
+                                    <field name="emissions_kgco2e"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Environmental Goals" name="environmental_goals">
+                            <field name="environmental_goal_ids" readonly="1">
+                                <list>
+                                    <field name="state"/>
+                                    <field name="name"/>
+                                    <field name="goal_type"/>
+                                    <field name="progress_percent"/>
+                                    <field name="date_end"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Carbon Summaries" name="carbon_summaries">
+                            <field name="carbon_summary_ids" readonly="1">
+                                <list>
+                                    <field name="period_start"/>
+                                    <field name="period_end"/>
+                                    <field name="scope_1_kgco2e"/>
+                                    <field name="scope_2_kgco2e"/>
+                                    <field name="scope_3_kgco2e"/>
+                                    <field name="total_kgco2e"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_esg_department_profile_search" model="ir.ui.view">
+        <field name="name">esg.department.profile.search</field>
+        <field name="model">esg.department.profile</field>
+        <field name="arch" type="xml">
+            <search string="ESG Department Profiles">
+                <field name="department_id"/>
+                <field name="manager_user_id"/>
+                <field name="owner_user_id"/>
+                <filter name="active" string="Active" domain="[('active', '=', True)]"/>
+                <filter name="state_active" string="Running" domain="[('state', '=', 'active')]"/>
+                <filter name="needs_attention" string="Needs Attention" domain="[('performance_band', 'in', ['attention', 'critical'])]"/>
+                <filter name="has_compliance_issues" string="Open Issues" domain="[('open_compliance_issue_count', '&gt;', 0)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_by_company" string="Company" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_by_manager" string="Manager" context="{'group_by': 'manager_user_id'}"/>
+                    <filter name="group_by_band" string="Performance" context="{'group_by': 'performance_band'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_esg_department_profile" model="ir.actions.act_window">
+        <field name="name">Department ESG Profiles</field>
+        <field name="res_model">esg.department.profile</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_esg_department_profile_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create ESG department profiles to start tracking score rollups.
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_ecosphere_department_profiles"
+        name="Department Profiles"
+        parent="menu_ecosphere_root"
+        action="action_esg_department_profile"
+        sequence="10"
+        groups="ecosphere_ai.group_esg_employee,ecosphere_ai.group_esg_auditor,ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+</odoo>

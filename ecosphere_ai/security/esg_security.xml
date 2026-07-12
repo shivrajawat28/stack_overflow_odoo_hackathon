@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_ecosphere_ai" model="ir.module.category">
+        <field name="name">EcoSphere AI</field>
+        <field name="description">ESG management roles and permissions.</field>
+        <field name="sequence">35</field>
+    </record>
+
+    <record id="group_esg_employee" model="res.groups">
+        <field name="name">ESG Employee</field>
+        <field name="category_id" ref="module_category_ecosphere_ai"/>
+        <field name="comment">Can view ESG data in assigned departments and later create employee-owned ESG participation records.</field>
+    </record>
+
+    <record id="group_esg_auditor" model="res.groups">
+        <field name="name">ESG Auditor</field>
+        <field name="category_id" ref="module_category_ecosphere_ai"/>
+        <field name="implied_ids" eval="[(4, ref('ecosphere_ai.group_esg_employee'))]"/>
+        <field name="comment">Can read ESG records across allowed companies and later create audit findings.</field>
+    </record>
+
+    <record id="group_esg_manager" model="res.groups">
+        <field name="name">ESG Manager</field>
+        <field name="category_id" ref="module_category_ecosphere_ai"/>
+        <field name="implied_ids" eval="[(4, ref('ecosphere_ai.group_esg_employee'))]"/>
+        <field name="comment">Can manage ESG data for assigned or directly managed departments.</field>
+    </record>
+
+    <record id="group_esg_admin" model="res.groups">
+        <field name="name">ESG Administrator</field>
+        <field name="category_id" ref="module_category_ecosphere_ai"/>
+        <field name="implied_ids" eval="[(4, ref('ecosphere_ai.group_esg_manager')), (4, ref('ecosphere_ai.group_esg_auditor'))]"/>
+        <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+        <field name="comment">Full EcoSphere AI administration access.</field>
+    </record>
+</odoo>

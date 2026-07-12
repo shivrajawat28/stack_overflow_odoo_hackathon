@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_ecosphere_ai" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.ecosphere.ai</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="EcoSphere AI" string="EcoSphere AI" name="ecosphere_ai" groups="ecosphere_ai.group_esg_admin">
+                    <block title="AI Configuration" name="ecosphere_ai_ai_configuration">
+                        <setting string="AI Features" help="Enable AI-powered ESG advisor, chatbot, report generation, goal prediction, and policy summarization.">
+                            <field name="ecosphere_ai_enabled"/>
+                        </setting>
+                        <setting string="AI Provider" help="API keys are read from environment variables and are never stored in code.">
+                            <field name="ecosphere_ai_provider"/>
+                            <div class="text-muted">
+                                Key configured:
+                                <field name="ecosphere_ai_api_key_configured" readonly="1"/>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Score Weights" name="ecosphere_ai_score_weights">
+                        <setting string="Environmental Weight">
+                            <field name="ecosphere_env_weight"/>
+                        </setting>
+                        <setting string="Social Weight">
+                            <field name="ecosphere_social_weight"/>
+                        </setting>
+                        <setting string="Governance Weight">
+                            <field name="ecosphere_governance_weight"/>
+                        </setting>
+                    </block>
+                    <block title="Notifications" name="ecosphere_ai_notifications">
+                        <setting string="Email Notifications">
+                            <field name="ecosphere_notification_email"/>
+                        </setting>
+                        <setting string="In-App Notifications">
+                            <field name="ecosphere_notification_in_app"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

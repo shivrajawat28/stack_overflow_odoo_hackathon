@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_ecosphere_ai" model="ir.ui.view">
+        <field name="name">res.users.form.ecosphere.ai</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']" position="after">
+                <page string="EcoSphere AI" name="ecosphere_ai_access" groups="ecosphere_ai.group_esg_admin">
+                    <group>
+                        <group string="Role Summary">
+                            <field name="ecosphere_role_summary" readonly="1"/>
+                        </group>
+                        <group string="Department Scope">
+                            <field name="ecosphere_department_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <group string="Managed ESG Profiles">
+                        <field name="ecosphere_managed_profile_ids" readonly="1">
+                            <list>
+                                <field name="department_id"/>
+                                <field name="overall_score"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
