@@ -127,6 +127,29 @@
                                 </list>
                             </field>
                         </page>
+                        <page string="CSR Activities" name="csr_activities">
+                            <field name="csr_activity_ids" readonly="1">
+                                <list>
+                                    <field name="state"/>
+                                    <field name="name"/>
+                                    <field name="activity_type"/>
+                                    <field name="approved_participation_count"/>
+                                    <field name="total_hours"/>
+                                    <field name="impact_score"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Training" name="training">
+                            <field name="training_completion_ids" readonly="1">
+                                <list>
+                                    <field name="state"/>
+                                    <field name="program_id"/>
+                                    <field name="employee_id"/>
+                                    <field name="completion_percent"/>
+                                    <field name="completion_date"/>
+                                </list>
+                            </field>
+                        </page>
                     </notebook>
                 </sheet>
                 <chatter/>

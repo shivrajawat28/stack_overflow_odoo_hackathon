@@ -5,7 +5,7 @@
 EcoSphere AI is an enterprise ESG management platform for monitoring,
 improving, and reporting environmental, social, and governance performance.
     """,
-    "version": "18.0.1.3.0",
+    "version": "18.0.1.4.0",
     "category": "Productivity/ESG",
     "author": "EcoSphere AI",
     "website": "https://example.com/ecosphere-ai",
@@ -23,6 +23,7 @@ improving, and reporting environmental, social, and governance performance.
         "data/ir_sequence.xml",
         "views/esg_menus.xml",
         "views/esg_environmental_views.xml",
+        "views/esg_social_views.xml",
         "views/esg_department_profile_views.xml",
         "views/hr_department_views.xml",
         "views/res_users_views.xml",

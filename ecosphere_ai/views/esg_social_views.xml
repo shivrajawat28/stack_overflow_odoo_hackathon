@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_esg_csr_activity_list" model="ir.ui.view">
+        <field name="name">esg.csr.activity.list</field>
+        <field name="model">esg.csr.activity</field>
+        <field name="arch" type="xml">
+            <list string="CSR Activities">
+                <field name="state" widget="badge"/>
+                <field name="name"/>
+                <field name="department_profile_id"/>
+                <field name="activity_type"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="approved_participation_count"/>
+                <field name="total_hours"/>
+                <field name="impact_score"/>
+                <field name="owner_user_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_csr_activity_form" model="ir.ui.view">
+        <field name="name">esg.csr.activity.form</field>
+        <field name="model">esg.csr.activity</field>
+        <field name="arch" type="xml">
+            <form string="CSR Activity">
+                <header>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'draft'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <button name="action_start" type="object" string="Start" invisible="state != 'approved'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <button name="action_done" type="object" string="Done" invisible="state not in ['approved', 'in_progress']" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,approved,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="department_profile_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="activity_type"/>
+                            <field name="owner_user_id"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="target_participant_count"/>
+                            <field name="approved_participation_count" readonly="1"/>
+                            <field name="total_hours" readonly="1"/>
+                            <field name="impact_score" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Participation" name="participation">
+                            <field name="participation_ids">
+                                <list editable="bottom">
+                                    <field name="employee_id"/>
+                                    <field name="participation_date"/>
+                                    <field name="hours"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Description" name="description">
+                            <field name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_esg_csr_activity_search" model="ir.ui.view">
+        <field name="name">esg.csr.activity.search</field>
+        <field name="model">esg.csr.activity</field>
+        <field name="arch" type="xml">
+            <search string="CSR Activities">
+                <field name="name"/>
+                <field name="department_profile_id"/>
+                <filter name="active_activities" string="Active" domain="[('state', 'in', ['approved', 'in_progress'])]"/>
+                <filter name="done" string="Done" domain="[('state', '=', 'done')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_profile_id'}"/>
+                    <filter name="group_type" string="Type" context="{'group_by': 'activity_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_esg_csr_activity" model="ir.actions.act_window">
+        <field name="name">CSR Activities</field>
+        <field name="res_model">esg.csr.activity</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_esg_csr_activity_search"/>
+    </record>
+
+    <record id="view_esg_csr_participation_list" model="ir.ui.view">
+        <field name="name">esg.csr.participation.list</field>
+        <field name="model">esg.csr.participation</field>
+        <field name="arch" type="xml">
+            <list string="CSR Participation">
+                <field name="state" widget="badge"/>
+                <field name="activity_id"/>
+                <field name="employee_id"/>
+                <field name="participation_date"/>
+                <field name="hours"/>
+                <field name="reviewer_user_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_csr_participation_form" model="ir.ui.view">
+        <field name="name">esg.csr.participation.form</field>
+        <field name="model">esg.csr.participation</field>
+        <field name="arch" type="xml">
+            <form string="CSR Participation">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'submitted'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,rejected"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="activity_id"/>
+                            <field name="employee_id"/>
+                            <field name="participation_date"/>
+                            <field name="hours"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="reviewer_user_id" readonly="1"/>
+                            <field name="review_note"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Proof Upload" name="proof">
+                            <field name="proof_attachment_ids" widget="many2many_binary"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_esg_csr_participation" model="ir.actions.act_window">
+        <field name="name">CSR Participation</field>
+        <field name="res_model">esg.csr.participation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_esg_training_program_list" model="ir.ui.view">
+        <field name="name">esg.training.program.list</field>
+        <field name="model">esg.training.program</field>
+        <field name="arch" type="xml">
+            <list string="Training Programs">
+                <field name="name"/>
+                <field name="category"/>
+                <field name="duration_hours"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_training_program_form" model="ir.ui.view">
+        <field name="name">esg.training.program.form</field>
+        <field name="model">esg.training.program</field>
+        <field name="arch" type="xml">
+            <form string="Training Program">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="category"/>
+                        <field name="duration_hours"/>
+                        <field name="active"/>
+                    </group>
+                    <field name="description"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_esg_training_program" model="ir.actions.act_window">
+        <field name="name">Training Programs</field>
+        <field name="res_model">esg.training.program</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_esg_training_completion_list" model="ir.ui.view">
+        <field name="name">esg.training.completion.list</field>
+        <field name="model">esg.training.completion</field>
+        <field name="arch" type="xml">
+            <list string="Training Completions">
+                <field name="state" widget="badge"/>
+                <field name="program_id"/>
+                <field name="employee_id"/>
+                <field name="department_profile_id"/>
+                <field name="completion_percent" widget="progressbar"/>
+                <field name="completion_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_esg_training_completion_form" model="ir.ui.view">
+        <field name="name">esg.training.completion.form</field>
+        <field name="model">esg.training.completion</field>
+        <field name="arch" type="xml">
+            <form string="Training Completion">
+                <header>
+                    <button name="action_start" type="object" string="Start" invisible="state != 'not_started'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <button name="action_mark_completed" type="object" string="Mark Completed" class="btn-primary" invisible="state == 'completed'" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+                    <field name="state" widget="statusbar" statusbar_visible="not_started,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="department_profile_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="program_id"/>
+                            <field name="employee_id"/>
+                        </group>
+                        <group>
+                            <field name="completion_percent"/>
+                            <field name="completion_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Certificates" name="certificates">
+                            <field name="certificate_attachment_ids" widget="many2many_binary"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_esg_training_completion" model="ir.actions.act_window">
+        <field name="name">Training Completions</field>
+        <field name="res_model">esg.training.completion</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_esg_csr_activity" name="CSR Activities" parent="menu_ecosphere_social" action="action_esg_csr_activity" sequence="10"/>
+    <menuitem id="menu_esg_csr_participation" name="CSR Participation" parent="menu_ecosphere_social" action="action_esg_csr_participation" sequence="20"/>
+    <menuitem id="menu_esg_training_completion" name="Training Completions" parent="menu_ecosphere_social" action="action_esg_training_completion" sequence="30"/>
+    <menuitem id="menu_esg_training_program" name="Training Programs" parent="menu_ecosphere_social" action="action_esg_training_program" sequence="40" groups="ecosphere_ai.group_esg_manager,ecosphere_ai.group_esg_admin"/>
+</odoo>
